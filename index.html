@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sonakshi Sharma — Portfolio</title>
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Icons & Font -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0b0b0b;
+    --panel: rgba(255,255,255,0.04);
+    --panel-2: rgba(255,255,255,0.02);
+    --muted: #bdbdbd;
+    --white: #fff;
+    --card-radius:14px;
+  }
+
+  /* Reset */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--white);font-family:'Poppins',sans-serif}
+  a{color:inherit}
+  img{max-width:100%;display:block;border-radius:10px}
+
+  /* Subtle textured background using SVG */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 10%),
+      linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00) 60%);
+    z-index:0;
+    pointer-events:none;
+  }
+
+  /* Sticky nav */
+  header.site-nav{position:sticky;top:0;z-index:40;background:rgba(2,2,2,0.85);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+  .nav-inner{max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .brand{font-weight:700}
+  nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px}
+  nav a:hover{color:var(--white);background:rgba(255,255,255,0.03)}
+
+  /* Container */
+  .container{max-width:1150px;margin:28px auto;padding:0 18px;position:relative;z-index:1}
+
+  /* Section base */
+  section{margin-bottom:28px}
+
+  /********************
+   1. SUMMARY (split-screen)
+  ********************/
+  .summary{
+    display:grid;
+    grid-template-columns: 1fr 460px;
+    gap:28px;align-items:center;
+  }
+  .summary .panel{
+    background:var(--panel);border-radius:var(--card-radius);padding:28px;border:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  }
+  .intro h1{font-size:2rem;margin:0 0 8px}
+  .intro p.lead{color:var(--muted);margin:0 0 14px}
+  .cta{margin-top:14px}
+  .cta a{display:inline-block;padding:9px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white);text-decoration:none}
+  .profile-card{text-align:center}
+  .profile-pic{width:100%;height:360px;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,0.06);filter:grayscale(70%) contrast(.95);transition:filter .35s ease, transform .35s ease}
+  .profile-pic:hover{filter:grayscale(25%) contrast(1.05);transform:translateY(-6px)}
+
+  /* Responsive summary */
+  @media (max-width:980px){
+    .summary{grid-template-columns:1fr; padding-bottom:10px}
+    .profile-pic{height:300px}
+  }
+
+  /********************
+   2. EDUCATION (timeline card)
+  ********************/
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .edu-card{background:var(--panel-2);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.04)}
+  .timeline-item{display:flex;gap:12px;margin-bottom:12px}
+  .timeline-dot{width:14px;height:14px;border-radius:50%;background:var(--white);flex:0 0 14px;margin-top:6px}
+  /* float usage: floating small medal image left in one item */
+  .float-med{float:left;margin-right:12px;width:64px;border-radius:8px;filter:grayscale(80%)}
+
+  @media (max-width:900px){
+    .edu-grid{grid-template-columns:1fr}
+  }
+
+  /********************
+   3. TECHNICAL SKILLS (circular progress grid)
+  ********************/
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:center}
+  .skill-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.04);text-align:center}
+  .ring{
+    width:120px;height:120px;border-radius:50%;display:inline-grid;place-items:center;margin:0 auto 10px;
+    background:conic-gradient(var(--bg) 0deg, rgba(66, 1, 1, 0.315) 0deg);
+    transition:background 1s linear;
+    position:relative;
+  }
+  /* var(--panel) */
+  .ring .inner{width:88px;height:88px;border-radius:50%;background:black;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .skill-title{color:var(--muted);margin-top:6px}
+
+  /* will use data-percent attribute to set conic-gradient via inline style in JS */
+
+  /********************
+   4. INTERPERSONAL SKILLS (icon cards)
+  ********************/
+  .icons-row{display:flex;gap:12px;flex-wrap:wrap}
+  .icon-card{background:var(--panel);padding:14px;border-radius:12px;flex:1 1 160px;min-width:140px;text-align:center;border:1px solid rgba(255,255,255,0.04)}
+  .icon-card i{font-size:26px;margin-bottom:8px;color:var(--muted)}
+
+  /********************
+   5. PROJECTS (split alternating layout using grid + float image for small screens)
+  ********************/
+  .project{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-bottom:18px}
+  .project .proj-img{border-radius:12px;overflow:hidden;filter:grayscale(60%) contrast(.95);transition:filter .35s ease,transform .35s ease}
+  .project .proj-img:hover{filter:grayscale(20%) contrast(1.05);transform:translateY(-6px)}
+  .proj-meta h3{margin:0 0 8px}
+  .proj-meta p{color:var(--muted);margin:0}
+  /* alternate */
+  .project.alt{grid-template-columns:1fr 1fr}
+  .project.alt .proj-img{order:2}
+  .project.alt .proj-meta{order:1}
+
+  @media (max-width:860px){
+    .project{grid-template-columns:1fr;padding:0}
+    .project .proj-img{float:left;width:40%;margin-right:12px}
+    .project.alt .proj-img{float:right;margin-right:0;margin-left:12px}
+  }
+
+  /********************
+   6. ACHIEVEMENTS (ribbon/badge style)
+  ********************/
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .ach-badge{background:var(--panel);padding:12px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,0.04)}
+  .badge-top{font-weight:700}
+
+  /********************
+   7. CERTIFICATES (horizontal scroll snap)
+  ********************/
+  .cert-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+  .cert-card{min-width:260px;background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+
+  /********************
+   8. EXTRA ACTIVITIES (photo grid)
+  ********************/
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .photo-grid img{height:140px;object-fit:cover;filter:grayscale(50%) contrast(.9)}
+
+  /********************
+   9. CONTACT (clean card)
+  ********************/
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .contact-card{background:var(--panel);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  .contact-row{display:flex;align-items:center;gap:12px;color:var(--muted)}
+  .contact-row img{width:28px;height:28px;filter:grayscale(80%)}
+  @media (max-width:780px){
+    .contact-grid{grid-template-columns:1fr}
+  }
+
+  /* small utilities */
+  h2.section-title{margin:0 0 10px;font-size:1.2rem}
+  p.lead{color:var(--muted)}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="site-nav" data-aos="fade-down">
+  <div class="nav-inner">
+    <div class="brand">Sonakshi Sharma</div>
+    <nav>
+      <a href="#summary">Summary</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <!-- <a href="#interpersonal">Interpersonal</a> -->
+      <a href="#projects">Projects</a>
+      <!-- <a href="#achievements">Achievements</a> -->
+      <a href="#certificates">Certificates</a>
+      <a href="#Activities">Extra</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- CONTAINER -->
+<main class="container">
+
+  <!-- 1 SUMMARY -->
+  <section id="summary" class="summary" data-aos="fade-up">
+    <div class="panel intro">
+      <h1>Hello — I'm <span style="color:#fff">Sonakshi Sharma</span></h1>
+      <p class="lead">B.Tech CSE (Data Science) student at Chandigarh Engineering College. I build projects, participate in hackathons, and blend creativity with technical skills.</p>
+      <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Specialties: Machine Learning, Python, Data Analysis</li>
+        <li>Interests: Traveling, Travel Photography, Gardening</li>
+      </ul>
+      <div class="cta"><a href="#projects">See Projects →</a></div>
+    </div>
+
+    <div class="panel profile-card" data-aos="fade-left">
+      <img class="profile-pic" alt="profile" src="https://thumbs.dreamstime.com/b/cute-cartoon-girl-avatar-long-brown-hair-friendly-expression-various-uses-showcasing-young-female-character-371428712.jpg">
+      <div style="margin-top:12px">
+        <div style="font-weight:700">Contact</div>
+        <div class="muted" style="font-size:.95rem;margin-top:6px">7807376773 • sharmasonakshi2023@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:8px"></div>
+
+  <!-- 2 EDUCATION -->
+  <section id="education" data-aos="fade-right">
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div><strong>B.Tech — CSE (Data Science)</strong><div class="muted">Chandigarh Engineering College [2023-2027]</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div><strong>Intermediate — 90.6%</strong><div class="muted">CRC Senior Secondary School, Rehan[2022-2023]</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div><strong>Matriculation-91.2%</strong><div class="muted">DAV Senior Secondary School, Rehan[2020-2021]</div></div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <!-- float usage -->
+        <!-- <img class="float-med" src="https://images.unsplash.com/photo-1526403224746-1f8d8a7c7f24?w=200&q=60" alt="medal"> -->
+        <h4 style="margin-top:0">Highlights</h4>
+        <p class="muted">• Active in hackathons and college events. <br> • Strong academic foundation with practical projects. <br> . greate communication skills</p>
+        <div style="clear:both"></div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 3 TECHNICAL SKILLS -->
+  <section id="skills" data-aos="fade-up">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <!-- skill card example: percent assigned as data-percent -->
+      <div class="skill-card card" data-aos="zoom-in">
+        <div class="ring" data-percent="70"><div class="inner">Python</div></div>
+        <div class="skill-title muted">PYTHON</div>
+      </div>
+
+      <div class="skill-card card" data-aos="zoom-in" data-aos-delay="80">
+        <div class="ring" data-percent="85"><div class="inner">C++</div></div>
+        <div class="skill-title muted">C++</div>
+      </div>
+
+      <div class="skill-card card" data-aos="zoom-in" data-aos-delay="160">
+        <div class="ring" data-percent="80"><div class="inner">SQL</div></div>
+        <div class="skill-title muted">SQL</div>
+      </div>
+
+      <div class="skill-card card" data-aos="zoom-in" data-aos-delay="240">
+        <div class="ring" data-percent="95"><div class="inner">html</div></div>
+        <div class="skill-title muted">HTML</div>
+      </div>
+
+      <div class="skill-card card" data-aos="zoom-in" data-aos-delay="320">
+        <div class="ring" data-percent="70"><div class="inner">R</div></div>
+        <div class="skill-title muted">R Language</div>
+      </div>
+
+      <div class="skill-card card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="ring" data-percent="85"><div class="inner">tablue</div></div>
+        <div class="skill-title muted">Tableau</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 4 INTERPERSONAL SKILLS -->
+  <section id="interpersonal" data-aos="fade-right">
+    <h2 class="section-title">Interpersonal Skills</h2>
+    <div class="icons-row">
+      <div class="icon-card card" data-aos="flip-left"><i class="fa-solid fa-comments"></i><div style="font-weight:700;margin-top:8px">Convincing Power</div><div class="muted" style="margin-top:6px">Strong articulation & persuasion</div></div>
+      <div class="icon-card card" data-aos="flip-left" data-aos-delay="80"><i class="fa-solid fa-person-running"></i><div style="font-weight:700;margin-top:8px">Adaptive</div><div class="muted" style="margin-top:6px">Quick learner & flexible</div></div>
+      <div class="icon-card card" data-aos="flip-left" data-aos-delay="160"><i class="fa-solid fa-stopwatch"></i><div style="font-weight:700;margin-top:8px">Disciplined</div><div class="muted" style="margin-top:6px">Consistent and punctual</div></div>
+    </div>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 5 PROJECTS (alternating split) -->
+  <section id="projects" data-aos="fade-up">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="project card" data-aos="fade-right">
+      <div class="proj-img">
+        <img src="https://etimg.etb2bimg.com/photo/100062546.cms" alt="Virtual Assistant">
+      </div>
+      <div class="proj-meta">
+        <h3>Virtual Assistant</h3>
+        <p class="muted">he Virtual Assistant project is an AI-powered software application designed to interact with users in natural language and assist with various tasks. It combines Natural Language Processing (NLP), speech recognition, and machine learning to understand user commands, process requests, and provide accurate, context-aware responses. The assistant can perform activities such as answering questions, setting reminders, managing schedules, searching the web, sending messages, controlling smart devices, and executing basic computational tasks.
+The project typically integrates APIs (like weather, news, or email services) and uses a conversational interface—either text-based, voice-based, or both. It can be deployed as a desktop application, mobile app, or web service, offering personalized, hands-free assistance to improve productivity and user experience.
+        </p>
+      </div>
+    </div>
+
+    <div class="project alt card" data-aos="fade-left">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80" alt="Placement Prediction">
+      </div>
+      <div class="proj-meta">
+        <h3>Campus Placement Prediction</h3>
+        <p class="muted">The Campus Recruitment Prediction project uses machine learning algorithms to forecast whether a student will be placed in campus recruitment drives based on their academic performance, skills, and other relevant factors. By analyzing historical placement data, the model learns patterns and predicts placement outcomes for new candidates.
+The system takes input features such as CGPA, aptitude scores, communication skills, internships, extracurricular activities, and specialization. Data preprocessing techniques like cleaning, normalization, and feature selection are applied, followed by model training using algorithms like Logistic Regression, Decision Trees, Random Forest, or Support Vector Machines (SVM). The performance is evaluated with metrics like accuracy, precision, recall</p>
+      </div>
+    </div>
+
+    <div class="project card" data-aos="fade-right">
+      <div class="proj-img">
+        <img src="https://blog.italic.com/content/images/2023/06/C378NKSK_1401_C_1389.jpeg" alt="Skin Disease">
+      </div>
+      <div class="proj-meta">
+        <h3>Skin Disease Prevention</h3>
+        <p class="muted">The Skin Disease Prediction project leverages machine learning and image processing to detect and classify skin diseases from images. It uses computer vision techniques to extract features from skin lesion images and applies trained classification models—such as Convolutional Neural Networks (CNNs)—to predict the type of skin disease (e.g., eczema, psoriasis, acne, melanoma).
+The system takes patient skin images as input, preprocesses them (resizing, normalization, augmentation), and passes them through a deep learning model trained on a labeled medical dataset. It provides a prediction along with confidence scores, helping in early detection and guiding users toward medical consultation.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 6 ACHIEVEMENTS -->
+  <section id="achievements" data-aos="fade-up">
+    <h2 class="section-title">Academic Achievements</h2>
+    <div class="ach-grid">
+      <div class="ach-badge card"><div class="badge-top">SIH 2024</div><div class="muted" style="margin-top:6px">Reached semi-finals</div></div>
+      <div class="ach-badge card"><div class="badge-top">Hackfest 2024</div><div class="muted" style="margin-top:6px">Participant</div></div>
+      <div class="ach-badge card"><div class="badge-top">National science day</div><div class="muted" style="margin-top:6px">reached semi finals</div></div>
+    </div>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 7 CERTIFICATES -->
+  <section id="certificates" data-aos="fade-up">
+    <h2 class="section-title">Certificates</h2>
+    <div class="cert-scroll">
+      <div class="cert-card card"><strong>Machine Learning using Python</strong><div class="muted">TechLive</div></div>
+      <div class="cert-card card"><strong>Data Science using C</strong><div class="muted">SWAYAM</div></div>
+      <div class="cert-card card"><strong>Generative AI and chatgpt</strong><div class="muted">geeks for geeks</div></div>
+    </div>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 8 EXTRA ACTIVITIES (photo grid) -->
+  <section id="extra" data-aos="fade-up">
+    <h2 class="section-title">Interest</h2>
+    <div class="photo-grid">
+      <img src="https://i.pinimg.com/736x/dd/8e/ee/dd8eee3a8a807db142ec13732ff5a7ed.jpg" alt="HP">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT84fTM5skme8WQCeE1aJUJt8jVLTLbJksXHw&s" alt="cityscape">
+      <img src="https://harddy.com/cdn/shop/articles/Gardening_with_Family_9eced38f-b650-4b68-80e3-6ad9826cf1d0_800x800.jpg?v=1576111862"camera">
+      <!-- <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=800&q=80" alt="gardening"> -->
+    </div>
+    <p class="muted" style="margin-top:10px"> .Traveling & photography bring depth to my work — they help me observe patterns and stories.Travel gives us our greatest stories, our most cherished memories and countless irreplaceable learnings that we can choose to pay forward to others.Taking travel photos is a great way to relive your experiences and share them with others.</p>
+    <p class="muted" style="margin-top:10px"><p class="muted" style="margin-top:10px"> .Garning teaches patience, responsibility, and care, as plants grow at their own pace, needing consistent attention. The process of tending to plants, feeling the soil, and watching life bloom brings a sense of peace and accomplishment.</p></p>
+  </section>
+
+  <div style="height:6px"></div>
+
+  <!-- 9 CONTACT -->
+  <section id="contact" data-aos="fade-up">
+    <h2 class="section-title">You can reach me at</h2>
+    <div class="contact-grid">
+      <div class="contact-card card">
+        <div class="contact-row"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="phone"><div><strong>Phone</strong><div class="muted">+91 78073 76773</div></div></div>
+        <div style="height:12px"></div>
+        <div class="contact-row"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="mail"><div><strong>Email</strong><div class="muted">sharmasonakshi2023@gmail.com</div></div></div>
+      </div>
+
+      <div class="contact-card card">
+        <div style="font-weight:700">LinkedIn</div>
+        <div class="muted" style="margin-top:8px">Connect with me</div>
+        <div style="margin-top:12px"><a href="https://www.linkedin.com/in/sonakshi-sharma-275517335" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);text-decoration:none;color:var(--white)"><i class="fab fa-linkedin"></i> Visit LinkedIn</a></div>
+        <div style="font-weight:700">github</div>
+         <div style="margin-top:12px"><a href="https://github.com/sonakshi2023" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);text-decoration:none;color:var(--white)"><i class="fab fa-github"></i> Visit github</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:20px"></div>
+</main>
+
+<!-- Footer -->
+<footer style="text-align:center;padding:18px;color:var(--muted)">© 2025 Sonakshi Sharma • Portfolio</footer>
+
+<!-- AOS & JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({duration:900, once:true});
+
+  // Animate skill rings using IntersectionObserver
+  document.addEventListener('DOMContentLoaded', () => {
+    const rings = document.querySelectorAll('.ring');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const pct = Number(el.dataset.percent) || 0;
+          // set conic-gradient by degrees (pct * 3.6)
+          const deg = pct * 3.6;
+          el.style.background = `conic-gradient(var(--white) 0deg ${deg}deg, rgba(255,255,255,0.12) ${deg}deg 360deg)`;
+          // show percent text inside optionally
+          const inner = el.querySelector('.inner');
+          if(inner){
+            // keep label (HTML), but we can show small percent under it
+            let percEl = inner.querySelector('.pct');
+            if(!percEl){
+              percEl = document.createElement('div');
+              percEl.className = 'pct';
+              percEl.style.fontSize = '0.75rem';
+              percEl.style.color = 'var(--muted)';
+              percEl.style.marginTop = '6px';
+              inner.appendChild(percEl);
+            }
+            percEl.textContent = pct + '%';
+          }
+          io.unobserve(el);
+        }
+      });
+    }, {threshold:0.35});
+
+    rings.forEach(r => io.observe(r));
+  });
+</script>
+</body>
+</html>
